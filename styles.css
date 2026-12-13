@@ -13,8 +13,6 @@
   --border-color: var(--black);
   --shadow-color: var(--black);
   --muted-text: #2a2a2a;
-  /*Readable lime for text on light surfaces*/
-  --lime-text: #476300;
 }
 
 [data-theme="dark"] {
@@ -24,7 +22,6 @@
   --shadow-color: #efede6;
   --muted: #9a9891;
   --muted-text: #b9b7b0;
-  --lime-text: var(--lime);
 }
 
 * { box-sizing: border-box; }
@@ -475,7 +472,7 @@ button { cursor: pointer; }
 /* ============ HOW ============ */
 .how { max-width: none; background: var(--bg); color: var(--fg); border-top: var(--line); }
 .how .section__label { background: var(--lime); color: var(--black); }
-.how .section__title span { color: var(--lime-text); }
+.how .section__title span { color: var(--lime); }
 .how__steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -489,7 +486,7 @@ button { cursor: pointer; }
   font-weight: 900;
   font-size: 3.2rem;
   line-height: 1;
-  color: var(--lime-text);
+  color: var(--lime);
   letter-spacing: -.05em;
 }
 .step h3 {
@@ -500,6 +497,16 @@ button { cursor: pointer; }
 }
 .step p { color: var(--muted-text); font-size: 14px; max-width: 320px; }
 .how__disclaimer { font-size: 11px; color: var(--muted); margin-top: 1.5rem; }
+
+/*Neon lime stays neon — a hard black outline makes it readable on light surfaces*/
+[data-theme="light"] .how .section__title span {
+  -webkit-text-stroke: 2px #0b0b0b;
+  paint-order: stroke fill;
+}
+[data-theme="light"] .step__num {
+  -webkit-text-stroke: 1.5px #0b0b0b;
+  paint-order: stroke fill;
+}
 
 /* ============ FOOTER ============ */
 .footer {
