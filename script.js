@@ -41,7 +41,12 @@ const TOUR = [
   { d: '14.02', y: 2027, m: 2,  city: 'Санкт-Петербург',  venue: 'Уточняется', hl: true },
 ];
 
-const PRICES = { standart: 1500, vip: 2500 };
+const PRICES = {
+  standart: 1500,
+  vip: 2500,
+  meetgreet: 5000,
+  backstage: 20000,
+};
 
 const cardsEl = document.getElementById('cards');
 const emptyEl = document.getElementById('empty');
