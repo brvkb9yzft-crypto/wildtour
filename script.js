@@ -84,6 +84,10 @@ function render() {
       <div class="card__body">
         <h3 class="card__city">${show.city}</h3>
         <p class="card__venue">${show.venue}</p>
+        <div class="card__extra">
+          <span class="card__price">БИЛЕТЫ ОТ 1 500 ₽</span>
+          <span class="card__spark" aria-hidden="true">✳</span>
+        </div>
       </div>
       <button class="card__buy" type="button" data-id="${show.id}">
         <span>КУПИТЬ БИЛЕТ</span><span aria-hidden="true">↗</span>
