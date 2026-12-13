@@ -128,7 +128,7 @@ modal.addEventListener('click', (event) => {
 
 /* ----------Total---------- */
 function updateTotal() {
-  const qty = Math.max(1, Math.min(8, Number(qtyEl.value) || 1));
+  const qty = Math.max(1, Number(qtyEl.value) || 1);
   const sum = PRICES[typeEl.value] * qty;
   totalEl.textContent = `${sum.toLocaleString('ru-RU')} ₽`;
 }
@@ -145,8 +145,8 @@ form.addEventListener('submit', (event) => {
     date: currentShow.d,
     venue: currentShow.venue,
     type: typeEl.value,
-    qty: Number(qtyEl.value),
-    total: PRICES[typeEl.value] * Number(qtyEl.value),
+    qty: Math.max(1, Number(qtyEl.value) || 1),
+    total: PRICES[typeEl.value] * Math.max(1, Number(qtyEl.value) || 1),
     name: form.elements.name.value.trim(),
     phone: form.elements.phone.value.trim(),
     email: form.elements.email.value.trim(),
