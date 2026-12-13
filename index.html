@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ДИКИЙ ТУР — билеты на концерты. Все города, все даты. Дикий Пацан и Злой Колокольчик." />
+  <title>ДИКИЙ ТУР — билеты на концерты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>ДИКИЙ ТУР ✳ БИЛЕТЫ ✳ ДИКИЙ ПАЦАН ✳ ЗЛОЙ КОЛОКОЛЬЧИК ✳ ВГТУР ✳ 30 ГОРОДОВ ✳&nbsp;</span>
+      <span>ДИКИЙ ТУР ✳ БИЛЕТЫ ✳ ДИКИЙ ПАЦАН ✳ ЗЛОЙ КОЛОКОЛЬЧИК ✳ ВГТУР ✳ 30 ГОРОДОВ ✳&nbsp;</span>
+      <span>ДИКИЙ ТУР ✳ БИЛЕТЫ ✳ ДИКИЙ ПАЦАН ✳ ЗЛОЙ КОЛОКОЛЬЧИК ✳ ВГТУР ✳ 30 ГОРОДОВ ✳&nbsp;</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a href="#top" class="logo">ДИКИЙ<span>ТУР</span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О туре</a>
+      <a href="#dates">Даты</a>
+      <a href="#tickets">Как купить</a>
+    </nav>
+    <a href="#dates" class="btn btn--lime btn--small">Купить билет <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__collage" aria-hidden="true">
+        <img src="assets/portrait-1.jpg" alt="" class="hero__img hero__img--1" />
+        <img src="assets/portrait-2.jpg" alt="" class="hero__img hero__img--2" />
+        <img src="assets/portrait-3.jpg" alt="" class="hero__img hero__img--3" />
+        <img src="assets/portrait-4.jpg" alt="" class="hero__img hero__img--4" />
+      </div>
+      <div class="hero__headline">
+        <h1 class="hero__title hero__title--pink">ДИКИЙ ТУР</h1>
+        <h2 class="hero__title hero__title--lime">ДИКИЙ ТУР</h2>
+      </div>
+      <div class="hero__brand" aria-label="ВГТУР"><span>ВГТУР</span></div>
+      <div class="hero__artists">
+        <span>@дикийпацан</span>
+        <span>@злойколокольчик</span>
+      </div>
+      <a href="#dates" class="hero__scroll">СМОТРЕТЬ ДАТЫ <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳&nbsp;</span>
+        <span>БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳&nbsp;</span>
+        <span>БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳ БИЛЕТЫ ✳&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="section__label">/ 01 — О ТУРЕ</div>
+      <div class="about__grid">
+        <h2 class="about__title">ДИКИЙ<br /><em>ТУР</em></h2>
+        <div class="about__text">
+          <p class="lead">30 городов. Два артиста. Один очень громкий тур.</p>
+          <p>Дикий Пацан и Злой Колокольчик едут по стране с живым звуком, грязными гитарами и той самой энергией, которую невозможно передать через колонки. Выбери свой город, забери билет и приходи — будет шумно.</p>
+          <a href="#dates" class="btn btn--pink">Выбрать город <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>30</strong><span>городов</span></div>
+        <div class="stat"><strong>2</strong><span>артиста</span></div>
+        <div class="stat"><strong>1</strong><span>дикий тур</span></div>
+        <div class="stat"><strong class="stat__pink">∞</strong><span>энергии</span></div>
+      </div>
+    </section>
+
+    <!-- DATES -->
+    <section class="tour section" id="dates">
+      <div class="section__label">/ 02 — ДАТЫ И ГОРОДА</div>
+      <div class="tour__head">
+        <h2 class="section__title">ВСЕ <span>ГОРОДА</span></h2>
+        <p class="tour__note">Нажми на город, чтобы купить билет. Даты без отметки в афише добавлены нами — уточняй у организатора перед поездкой.</p>
+      </div>
+
+      <div class="controls">
+        <div class="filters" id="filters" role="group" aria-label="Фильтр по месяцу">
+          <button class="filter is-active" data-month="all">ВСЕ</button>
+          <button class="filter" data-month="11">НОЯБРЬ</button>
+          <button class="filter" data-month="12">ДЕКАБРЬ</button>
+          <button class="filter" data-month="1">ЯНВАРЬ</button>
+          <button class="filter" data-month="2">ФЕВРАЛЬ</button>
+        </div>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search" placeholder="Найти город" autocomplete="off" aria-label="Поиск по городам" />
+        </label>
+      </div>
+
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>Ничего не нашлось. Попробуй другой город или месяц.</p>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section class="how section" id="tickets">
+      <div class="section__label">/ 03 — КАК КУПИТЬ</div>
+      <h2 class="section__title">ТРИ ШАГА<br /><span>ДО КОНЦЕРТА</span></h2>
+      <div class="how__steps">
+        <div class="step"><span class="step__num">01</span><h3>Выбери город</h3><p>Найди свою дату в списке выше — их уже 30 по всей стране.</p></div>
+        <div class="step"><span class="step__num">02</span><h3>Заполни форму</h3><p>Имя, телефон и количество билетов. Всё займёт меньше минуты.</p></div>
+        <div class="step"><span class="step__num">03</span><h3>Жди подтверждение</h3><p>Мы свяжемся с тобой и подтвердим заказ. До встречи на концерте!</p></div>
+      </div>
+      <a href="#dates" class="btn btn--lime btn--big">КУПИТЬ БИЛЕТ <span aria-hidden="true">↗</span></a>
+      <p class="how__disclaimer">Демо-сайт: реальная оплата не подключена. Для приёма платежей нужно подключить платёжный сервис.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <span class="footer__logo">ДИКИЙ ТУР</span>
+      <div class="footer__socials">
+        <a href="https://vk.com/" target="_blank" rel="noopener">VK <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/" target="_blank" rel="noopener">TELEGRAM <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer__artists">@дикийпацан&nbsp;&nbsp;&nbsp;@злойколокольчик</div>
+    <div class="footer__bottom"><span>ВГТУР © 2026—2027</span><span>СДЕЛАНО ДЛЯ ТЕХ, КТО НЕ СИДИТ ДОМА</span></div>
+  </footer>
+
+  <!-- TICKET MODAL -->
+  <dialog class="modal" id="ticketModal" aria-labelledby="modalCity">
+    <div class="modal__inner">
+      <button class="modal__close" type="button" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal__kicker">/ ПОКУПКА БИЛЕТА</div>
+      <h2 id="modalCity" class="modal__city">ГОРОД</h2>
+      <p id="modalMeta" class="modal__meta"></p>
+      <form id="ticketForm">
+        <label class="field">
+          <span>ТИП БИЛЕТА</span>
+          <select name="type" id="ticketType">
+            <option value="standart">Стандарт — 1 500 ₽</option>
+            <option value="vip">VIP — 2 500 ₽</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>КОЛИЧЕСТВО</span>
+            <input type="number" name="qty" id="ticketQty" min="1" max="8" value="1" required />
+          </label>
+          <label class="field">
+            <span>ИМЯ</span>
+            <input type="text" name="name" placeholder="Как к тебе обращаться" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>ТЕЛЕФОН</span>
+          <input type="tel" name="phone" placeholder="+7 (999) 000-00-00" required />
+        </label>
+        <label class="field">
+          <span>EMAIL</span>
+          <input type="email" name="email" placeholder="mail@example.com" required />
+        </label>
+        <div class="modal__total"><span>ИТОГО</span><strong id="totalSum">1 500 ₽</strong></div>
+        <button type="submit" class="btn btn--lime btn--full">ОФОРМИТЬ ЗАКАЗ <span aria-hidden="true">→</span></button>
+        <p class="modal__note">Демо-режим: деньги не списываются, заказ сохраняется только в твоём браузере.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
