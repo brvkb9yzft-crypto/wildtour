@@ -26,7 +26,7 @@ const TOUR = [
   { d: '05.12', y: 2026, m: 12, city: 'Владивосток',      venue: 'ДК им. Ленина' },
   { d: '07.12', y: 2026, m: 12, city: 'Хабаровск',        venue: 'ДК им. Ленина' },
   { d: '09.12', y: 2026, m: 12, city: 'Благовещенск',     venue: 'ДК «Строитель»' },
-  { d: '11.12', y: 2026, m: 12, city: 'Иркутск',          venue: 'Soprano' },
+  { d: '11.12', y: 2026, m: 12, city: 'Иркутск',          venue: 'Soprano', basePrice: 17.2 },
   { d: '13.12', y: 2026, m: 12, city: 'Красноярск',       venue: 'ДК им. Маяковского' },
   { d: '15.12', y: 2026, m: 12, city: 'Кемерово',         venue: 'ДК «Химик»' },
   { d: '17.12', y: 2026, m: 12, city: 'Барнаул',          venue: 'ДК «Родина»' },
@@ -47,6 +47,23 @@ const PRICES = {
   meetgreet: 5000,
   backstage: 20000,
 };
+
+/*Per-city base price (e.g. Irkutsk) and a shared price formatter*/
+function basePriceOf(show) {
+  return show && show.basePrice != null ? show.basePrice : PRICES.standart;
+}
+
+function priceFor(type) {
+  return type === 'standart' ? basePriceOf(currentShow) : PRICES[type];
+}
+
+function formatPrice(value) {
+  const hasKopecks = Math.abs(value % 1) > 0.001;
+  return value.toLocaleString('ru-RU', {
+    minimumFractionDigits: hasKopecks ? 2 : 0,
+    maximumFractionDigits: 2,
+  }) + ' ₽';
+}
 
 const cardsEl = document.getElementById('cards');
 const emptyEl = document.getElementById('empty');
@@ -85,7 +102,7 @@ function render() {
         <h3 class="card__city">${show.city}</h3>
         <p class="card__venue">${show.venue}</p>
         <div class="card__extra">
-          <span class="card__price">БИЛЕТЫ ОТ 1 500 ₽</span>
+          <span class="card__price">БИЛЕТЫ ОТ ${formatPrice(basePriceOf(show))}</span>
           <span class="card__spark" aria-hidden="true">✳</span>
         </div>
       </div>
@@ -119,6 +136,8 @@ cardsEl.addEventListener('click', (event) => {
   currentShow = TOUR[Number(btn.dataset.id)];
   modalCity.textContent = currentShow.city;
   modalMeta.textContent = `${currentShow.d} · ${currentShow.venue}`;
+  document.querySelector('#ticketType option[value="standart"]').textContent =
+    `Стандарт — ${formatPrice(basePriceOf(currentShow))}`;
   form.reset();
   qtyEl.value = 1;
   updateTotal();
@@ -133,8 +152,8 @@ modal.addEventListener('click', (event) => {
 /* ----------Total---------- */
 function updateTotal() {
   const qty = Math.max(1, Number(qtyEl.value) || 1);
-  const sum = PRICES[typeEl.value] * qty;
-  totalEl.textContent = `${sum.toLocaleString('ru-RU')} ₽`;
+  const sum = priceFor(typeEl.value) * qty;
+  totalEl.textContent = formatPrice(sum);
 }
 
 typeEl.addEventListener('change', updateTotal);
@@ -150,7 +169,7 @@ form.addEventListener('submit', (event) => {
     venue: currentShow.venue,
     type: typeEl.value,
     qty: Math.max(1, Number(qtyEl.value) || 1),
-    total: PRICES[typeEl.value] * Math.max(1, Number(qtyEl.value) || 1),
+    total: priceFor(typeEl.value) * Math.max(1, Number(qtyEl.value) || 1),
     name: form.elements.name.value.trim(),
     phone: form.elements.phone.value.trim(),
     email: form.elements.email.value.trim(),
