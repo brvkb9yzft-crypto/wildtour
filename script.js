@@ -166,5 +166,23 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 5000);
 }
 
+/* ----------Theme---------- */
+const themeToggle = document.getElementById('themeToggle');
+
+function syncThemeLabel() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  themeToggle.setAttribute('aria-label', isDark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
+  themeToggle.title = isDark ? 'Светлая тема' : 'Тёмная тема';
+}
+
+syncThemeLabel();
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('dikiy_tour_theme', next); } catch (err) { /* storage may be disabled */ }
+  syncThemeLabel();
+});
+
 /* ----------Init---------- */
 render();
