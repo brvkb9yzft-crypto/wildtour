@@ -470,7 +470,7 @@ button { cursor: pointer; }
 .empty { text-align: center; font-size: 18px; padding: 3rem 0; font-weight: 700; }
 
 /* ============ HOW ============ */
-.how { max-width: none; background: var(--black); color: var(--paper); border-top: var(--line); }
+.how { max-width: none; background: var(--bg); color: var(--fg); border-top: var(--line); }
 .how .section__label { background: var(--lime); color: var(--black); }
 .how .section__title span { color: var(--lime); }
 .how__steps {
@@ -495,8 +495,8 @@ button { cursor: pointer; }
   font-size: 1.1rem;
   text-transform: uppercase;
 }
-.step p { color: #bdbbb4; font-size: 14px; max-width: 320px; }
-.how__disclaimer { font-size: 11px; color: #8e8c86; margin-top: 1.5rem; }
+.step p { color: var(--muted-text); font-size: 14px; max-width: 320px; }
+.how__disclaimer { font-size: 11px; color: var(--muted); margin-top: 1.5rem; }
 
 /* ============ FOOTER ============ */
 .footer {
