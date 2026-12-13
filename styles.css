@@ -255,6 +255,7 @@ button { cursor: pointer; }
 /* ============ MARQUEE ============ */
 .marquee {
   background: var(--lime);
+  color: #0b0b0b;
   border-top: var(--line);
   border-bottom: var(--line);
   overflow: hidden;
