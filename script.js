@@ -39,6 +39,8 @@ const TOUR = [
   // Финал
   { d: '12.02', y: 2027, m: 2,  city: 'Москва',           venue: 'Adrenaline Stadium', hl: true },
   { d: '14.02', y: 2027, m: 2,  city: 'Санкт-Петербург',  venue: 'А2 Green Concert', hl: true },
+  // 2028
+  { d: '01.01', y: 2028, m: 1,  city: 'Мегет',            venue: 'PROBOX' },
 ];
 
 const PRICES = {
