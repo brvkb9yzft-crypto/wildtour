@@ -127,6 +127,15 @@ button { cursor: pointer; }
   line-height: .9;
 }
 .logo span { color: var(--pink); }
+.logo-wrap { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+.header__note {
+  font-family: "Unbounded", sans-serif;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--pink);
+  white-space: nowrap;
+}
 .nav { display: flex; gap: 2rem; }
 .nav a {
   font-family: "Unbounded", sans-serif;
@@ -677,6 +686,7 @@ button { cursor: pointer; }
   .nav { display: none; }
   .site-header { padding: .65rem 5vw; gap: .4rem; }
   .logo { font-size: 16px; }
+  .header__note { font-size: 7px; letter-spacing: .03em; }
   .header__actions { gap: .4rem; }
   .theme-toggle { width: 34px; height: 34px; }
   .theme-toggle svg { width: 16px; height: 16px; }
@@ -721,6 +731,10 @@ button { cursor: pointer; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .modal__inner { padding: 1.25rem; }
   .toast { left: 1rem; right: 1rem; max-width: none; }
+}
+
+@media (max-width: 360px) {
+  .header__note { font-size: 6px; letter-spacing: .01em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
