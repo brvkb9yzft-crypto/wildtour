@@ -529,7 +529,7 @@ button { cursor: pointer; }
   paint-order: stroke fill;
   letter-spacing: -.02em;
 }
-.e-fix {
+.how .section__title span {
   font-family: "Montserrat", "Arial Black", Arial, sans-serif;
   font-weight: 900;
 }
