@@ -525,8 +525,13 @@ button { cursor: pointer; }
 
 /*Neon lime stays neon — a hard black outline makes it readable on light surfaces*/
 [data-theme="light"] .how .section__title span {
-  -webkit-text-stroke: 2px #0b0b0b;
+  -webkit-text-stroke: 1px #0b0b0b;
   paint-order: stroke fill;
+  letter-spacing: -.02em;
+}
+.e-fix {
+  font-family: "Montserrat", "Arial Black", Arial, sans-serif;
+  font-weight: 900;
 }
 [data-theme="light"] .step__num {
   -webkit-text-stroke: 1.5px #0b0b0b;
