@@ -527,7 +527,6 @@ button { cursor: pointer; }
 [data-theme="light"] .how .section__title span {
   -webkit-text-stroke: 2px #0b0b0b;
   paint-order: stroke fill;
-  letter-spacing: -.02em;
 }
 .how .section__title span {
   font-family: "Montserrat", "Arial Black", Arial, sans-serif;
